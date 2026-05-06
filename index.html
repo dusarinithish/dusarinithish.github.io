@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nithish Dusari — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&family=Literata:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a08;
+    --surface: #111110;
+    --card: #181816;
+    --border: #2a2a26;
+    --accent: #e8d44d;
+    --accent2: #4de8a0;
+    --accent3: #e84d8a;
+    --text: #f0ede4;
+    --muted: #7a7870;
+    --tag-bg: #1e1e1a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Literata', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(10,10,8,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Grid lines background */
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.35;
+    mask-image: radial-gradient(ellipse 80% 80% at 80% 50%, black 30%, transparent 80%);
+    pointer-events: none;
+  }
+
+  .hero-text { position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name .highlight {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--accent);
+  }
+
+  .hero-tagline {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 440px;
+    font-style: italic;
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.8rem;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-weight: 500;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,212,77,0.25); }
+  .btn-secondary {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.8rem;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Hero right - stats card */
+  .hero-card {
+    position: relative; z-index: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    display: grid;
+    grid-template-rows: auto auto;
+    gap: 2rem;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 2rem; right: 2rem;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .stat {
+    padding: 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.3rem;
+  }
+  .hero-contact-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .contact-item a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .contact-item a:hover { color: var(--accent2); }
+  .contact-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 6rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.5rem;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-group::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .skill-group:hover::after { transform: scaleX(1); }
+  .skill-group:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .skill-group:nth-child(2)::after { background: var(--accent2); }
+  .skill-group:nth-child(3)::after { background: var(--accent3); }
+  .skill-group:nth-child(4)::after { background: var(--accent); }
+  .skill-group:nth-child(5)::after { background: var(--accent2); }
+
+  .skill-category {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+  .skill-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .project-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent), transparent); }
+  .project-card:nth-child(2)::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .project-card:nth-child(2):hover { border-color: var(--accent2); }
+
+  .project-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--text);
+  }
+  .project-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.25rem 0.6rem;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .project-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+  .project-tech {
+    display: flex; gap: 0.4rem; flex-wrap: wrap;
+  }
+  .tech-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0;
+    color: var(--accent);
+    background: rgba(232,212,77,0.07);
+    border: 1px solid rgba(232,212,77,0.2);
+  }
+  .project-card:nth-child(2) .tech-pill {
+    color: var(--accent2);
+    background: rgba(77,232,160,0.07);
+    border: 1px solid rgba(77,232,160,0.2);
+  }
+
+  /* ─── EDUCATION ─── */
+  .education-list {
+    display: flex; flex-direction: column; gap: 1.2rem;
+  }
+  .edu-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.8rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 2rem;
+    align-items: start;
+    transition: border-color 0.3s;
+  }
+  .edu-item:hover { border-color: var(--accent); }
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text);
+  }
+  .edu-school {
+    font-size: 0.87rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 0.2rem;
+  }
+  .edu-years {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-align: right;
+  }
+  .edu-grade {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  /* ─── LANGUAGES ─── */
+  .languages-row {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+  }
+  .lang-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    padding: 0.6rem 1.4rem;
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: var(--card);
+    letter-spacing: 0.05em;
+    transition: border-color 0.25s, color 0.25s;
+  }
+  .lang-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ─── OBJECTIVE ─── */
+  .objective-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 2rem 2.5rem;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--muted);
+    font-style: italic;
+    position: relative;
+  }
+  .objective-box::before {
+    content: '"';
+    position: absolute;
+    top: 1rem; left: 1.5rem;
+    font-size: 5rem;
+    color: var(--accent);
+    opacity: 0.12;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--accent);
+  }
+  .footer-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-name    { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-tagline { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-ctas    { animation: fadeUp 0.6s 0.4s ease both; }
+  .hero-card    { animation: fadeUp 0.6s 0.5s ease both; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 7rem 1.5rem 3rem;
+    }
+    .hero-card { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">ND</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Computer Science Engineering</div>
+    <h1 class="hero-name">
+      Nithish<br>
+      <span class="highlight">Dusari</span>
+    </h1>
+    <p class="hero-tagline">
+      CS undergrad at Mohan Babu University — building with Java, HTML/CSS, and SQL while preparing for the next big challenge.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="mailto:dusarinithish@gmail.com" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-num">8.0</div>
+        <div class="stat-label">CGPA</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">'27</div>
+        <div class="stat-label">Graduation</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Languages</div>
+      </div>
+    </div>
+    <div class="hero-contact-row">
+      <div class="contact-item">
+        <span class="contact-dot"></span>
+        <a href="mailto:dusarinithish@gmail.com">dusarinithish@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-dot" style="background:var(--accent2)"></span>
+        <a href="tel:9346777843">+91 93467 77843</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-dot" style="background:var(--accent3)"></span>
+        <a href="https://www.linkedin.com/in/dusari-nithish-b66931291/" target="_blank">LinkedIn Profile</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" style="border-top: 1px solid var(--border);">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About Me</h2>
+  </div>
+  <div class="objective-box">
+    I'm a Computer Science Engineering student with a strong foundation in programming, problem solving, and front-end web development. Actively preparing for campus placements with hands-on Java practice and a passion for continuous learning and teamwork.
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Skills</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-category">Programming</div>
+      <div class="skill-tags"><span class="tag">Java</span></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-category">Development</div>
+      <div class="skill-tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-category">Databases</div>
+      <div class="skill-tags">
+        <span class="tag">MySQL</span>
+        <span class="tag">DBMS</span>
+        <span class="tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-category">Core Subjects</div>
+      <div class="skill-tags">
+        <span class="tag">OOP</span>
+        <span class="tag">OS</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-category">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="tag">Team Work</span>
+        <span class="tag">Communication</span>
+        <span class="tag">Problem Solving</span>
+        <span class="tag">Time Mgmt</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Projects</h2>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-name">NGO Management System</div>
+        <span class="project-type">Database</span>
+      </div>
+      <p class="project-desc">
+        Designed and developed a structured NGO Management System database to manage donors, donations, volunteers, and project information. Implemented relational tables with primary and foreign keys to maintain data integrity and support efficient data storage, retrieval, and reporting.
+      </p>
+      <div class="project-tech">
+        <span class="tech-pill">SQL</span>
+        <span class="tech-pill">MySQL</span>
+        <span class="tech-pill">DBMS</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-name">FoodKart</div>
+        <span class="project-type">Web App</span>
+      </div>
+      <p class="project-desc">
+        A full-featured online food ordering web application with menu browsing, cart management, and order placement. Built with responsive interfaces for a smooth user experience, with efficient product and order data management across the entire ordering workflow.
+      </p>
+      <div class="project-tech">
+        <span class="tech-pill">HTML</span>
+        <span class="tech-pill">CSS</span>
+        <span class="tech-pill">JavaScript</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Education</h2>
+  </div>
+  <div class="education-list">
+
+    <div class="edu-item">
+      <div>
+        <div class="edu-degree">B.Tech — Computer Science Engineering (Data Science)</div>
+        <div class="edu-school">Mohan Babu University, Tirupati, India</div>
+      </div>
+      <div>
+        <div class="edu-years">2023 – 2027</div>
+        <div class="edu-grade">CGPA: 8.0</div>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <div class="edu-degree">Senior Secondary School (Class XII)</div>
+        <div class="edu-school">NRI Junior College</div>
+      </div>
+      <div>
+        <div class="edu-years">2021 – 2023</div>
+        <div class="edu-grade">75.9%</div>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <div class="edu-degree">Secondary School (Class X)</div>
+        <div class="edu-school">ST Anne's School</div>
+      </div>
+      <div>
+        <div class="edu-years">2020 – 2021</div>
+        <div class="edu-grade">5.6 GPA</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Languages & Contact</h2>
+  </div>
+  <div style="margin-bottom: 2.5rem;">
+    <p style="font-family:'DM Mono',monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); margin-bottom:1rem;">Languages Known</p>
+    <div class="languages-row">
+      <span class="lang-chip">Telugu</span>
+      <span class="lang-chip">English</span>
+      <span class="lang-chip">Hindi</span>
+    </div>
+  </div>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
+    <a href="mailto:dusarinithish@gmail.com" style="text-decoration:none;">
+      <div class="skill-group" style="cursor:pointer;">
+        <div class="skill-category">Email</div>
+        <div style="font-family:'DM Mono',monospace; font-size:0.8rem; color:var(--text);">dusarinithish@gmail.com</div>
+      </div>
+    </a>
+    <a href="tel:9346777843" style="text-decoration:none;">
+      <div class="skill-group" style="cursor:pointer;">
+        <div class="skill-category">Phone</div>
+        <div style="font-family:'DM Mono',monospace; font-size:0.8rem; color:var(--text);">+91 93467 77843</div>
+      </div>
+    </a>
+    <a href="https://www.linkedin.com/in/dusari-nithish-b66931291/" target="_blank" style="text-decoration:none;">
+      <div class="skill-group" style="cursor:pointer;">
+        <div class="skill-category">LinkedIn</div>
+        <div style="font-family:'DM Mono',monospace; font-size:0.8rem; color:var(--text);">dusari-nithish-b66931291</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Nithish Dusari</div>
+  <div class="footer-note">B.Tech CSE (Data Science) · Mohan Babu University · 2023–2027</div>
+</footer>
+
+</body>
+</html>
